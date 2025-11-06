@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purpose Finder - Kingdom Business Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d5a3d 0%, #1a472a 100%);
+            color: #FFD700;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header .subtitle {
+            color: #fff;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-section h2 {
+            color: #2d5a3d;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .welcome-section p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .scripture-box {
+            background: linear-gradient(135deg, #f0f8f4 0%, #e8f5ed 100%);
+            border-left: 5px solid #FFD700;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+            font-style: italic;
+            color: #2d5a3d;
+        }
+
+        .scripture-box .verse {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .scripture-box .reference {
+            text-align: right;
+            font-weight: bold;
+            color: #1a472a;
+        }
+
+        .prayer-section {
+            background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+            border: 2px solid #FFD700;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .prayer-section h3 {
+            color: #2d5a3d;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .prayer-text {
+            font-style: italic;
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin: 40px 0;
+            padding: 30px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h3 {
+            color: #2d5a3d;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #FFD700;
+            padding-bottom: 10px;
+        }
+
+        .section-intro {
+            color: #555;
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .question {
+            margin: 25px 0;
+        }
+
+        .question label {
+            display: block;
+            font-weight: bold;
+            color: #2d5a3d;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .question textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: 'Georgia', serif;
+            min-height: 100px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .question textarea:focus {
+            outline: none;
+            border-color: #2d5a3d;
+            box-shadow: 0 0 10px rgba(45, 90, 61, 0.1);
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2d5a3d 0%, #1a472a 100%);
+            color: #FFD700;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 90, 61, 0.3);
+        }
+
+        .btn-secondary {
+            background: #ddd;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #ccc;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2d5a3d 0%, #FFD700 100%);
+            transition: width 0.5s ease;
+        }
+
+        .result-section {
+            background: linear-gradient(135deg, #f0f8f4 0%, #e8f5ed 100%);
+            padding: 40px;
+            border-radius: 10px;
+            border: 3px solid #FFD700;
+            margin-top: 30px;
+        }
+
+        .result-section h3 {
+            color: #2d5a3d;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .purpose-statement {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #2d5a3d;
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .summary-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .summary-box h4 {
+            color: #2d5a3d;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .summary-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .summary-box li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+            color: #555;
+        }
+
+        .summary-box li:last-child {
+            border-bottom: none;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .btn-download {
+            background: #FFD700;
+            color: #1a472a;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .btn-download:hover {
+            background: #ffd000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .start-button {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #FFD700 0%, #ffd000 100%);
+            color: #1a472a;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ Purpose Finder ✨</h1>
+            <p class="subtitle">Kingdom Business Academy</p>
+        </div>
+
+        <div class="content">
+            <div id="welcome" class="welcome-section">
+                <h2>Discover Your God-Given Purpose</h2>
+                <p>Welcome, beloved child of God. You are about to embark on a sacred journey of discovery. This interactive tool will guide you through prayerful reflection to uncover the unique purpose that God has placed within you.</p>
+                
+                <div class="scripture-box">
+                    <div class="verse">"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future."</div>
+                    <div class="reference">— Jeremiah 29:11</div>
+                </div>
+
+                <p>Your purpose is found at the intersection of your passions, your skills, and the world's needs. As Frederick Buechner beautifully said:</p>
+                
+                <div class="scripture-box">
+                    <div class="verse">"The place God calls you to is the place where your deep gladness and the world's deep hunger meet."</div>
+                    <div class="reference">— Frederick Buechner</div>
+                </div>
+
+                <div class="prayer-section">
+                    <h3>🙏 Opening Prayer</h3>
+                    <div class="prayer-text">
+                        <p><strong>Heavenly Father,</strong></p>
+                        <p>I come before You with a humble heart, seeking to know the purpose You have designed for my life. You knit me together in my mother's womb and have known me since before the foundation of the world. I believe that You have created me for a specific calling, and I ask that You would reveal it to me now.</p>
+                        <p>Holy Spirit, guide my thoughts as I reflect on these questions. Open my eyes to see the passions You've placed within me, the gifts You've given me, and the needs in the world that break Your heart. Help me to hear Your voice clearly and to have the courage to walk in the purpose You reveal.</p>
+                        <p>I surrender my plans, my ambitions, and my fears to You. Have Your way in my life, Lord. Let Your purpose become my purpose.</p>
+                        <p><strong>In Jesus' name, Amen.</strong></p>
+                    </div>
+                </div>
+
+                <div class="scripture-box">
+                    <div class="verse">"For we are God's handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do."</div>
+                    <div class="reference">— Ephesians 2:10</div>
+                </div>
+
+                <p>Take your time with each question. There are no right or wrong answers—only honest reflections. Let the Holy Spirit guide you as you discover the beautiful purpose God has for your life.</p>
+
+                <div class="start-button">
+                    <button class="btn-start" onclick="startJourney()">Begin Your Journey →</button>
+                </div>
+            </div>
+
+            <div class="progress-bar hidden" id="progressBar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+
+            <!-- Section 1: Passions -->
+            <div id="section1" class="section">
+                <h3>Part 1: Your Deep Gladness (Your Passions)</h3>
+                <p class="section-intro">What are the activities, topics, and conversations that make you feel most alive and energized?</p>
+                
+                <div class="scripture-box">
+                    <div class="verse">"Delight yourself in the Lord, and he will give you the desires of your heart."</div>
+                    <div class="reference">— Psalm 37:4</div>
+                </div>
+
+                <div class="question">
+                    <label>1. What do you love to do in your free time, even if you don't get paid for it?</label>
+                    <textarea id="passion1" placeholder="Share what brings you joy..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label>2. What subjects do you find yourself constantly reading about or researching?</label>
+                    <textarea id="passion2" placeholder="What topics captivate your mind?"></textarea>
+                </div>
+
+                <div class="question">
+                    <label>3. If you could talk about one thing for hours, what would it be?</label>
+                    <textarea id="passion3" placeholder="What ignites your enthusiasm?"></textarea>
+                </div>
+
+                <div class="question">
+                    <label>4. What problems in the world do you feel a deep sense of compassion for?</label>
+                    <textarea id="passion4" placeholder="What breaks your heart?"></textarea>
+                </div>
+
+                <div class="button-container">
+                    <button class="btn-primary" onclick="nextSection(2)">Continue →</button>
+                </div>
+            </div>
+
+            <!-- Section 2: Skills -->
+            <div id="section2" class="section">
+                <h3>Part 2: Your Unique Design (Your Skills)</h3>
+                <p class="section-intro">What are the natural talents and learned abilities that God has given you?</p>
+                
+                <div class="scripture-box">
+                    <div class="verse">"We have different gifts, according to the grace given to each of us."</div>
+                    <div class="reference">— Romans 12:6</div>
+                </div>
+
+                <div class="question">
+                    <label>1. What are you naturally good at? (e.g., problem-solving, organizing, teaching, encouraging)</label>
+                    <textarea id="skill1" placeholder="What comes naturally to you?"></textarea>
+                </div>
+
+                <div class="question">
+                    <label>2. What skills have you developed through education, work, or life experience?</label>
+                    <textarea id="skill2" placeholder="What have you learned and mastered?"></textarea>
+                </div>
+
+                <div class="question">
+                    <label>3. What do other people consistently compliment you on or ask for your help with?</label>
+                    <textarea id="skill3" placeholder="How do others see your strengths?"></textarea>
+                </div>
+
+                <div class="question">
+                    <label>4. What accomplishments are you most proud of, and what skills did they require?</label>
+                    <textarea id="skill4" placeholder="Reflect on your achievements..."></textarea>
+                </div>
+
+                <div class="button-container">
+                    <button class="btn-secondary" onclick="previousSection(1)">← Back</button>
+                    <button class="btn-primary" onclick="nextSection(3)">Continue →</button>
+                </div>
+            </div>
+
+            <!-- Section 3: Needs -->
+            <div id="section3" class="section">
+                <h3>Part 3: The World's Deep Hunger (The Needs)</h3>
+                <p class="section-intro">What are the problems, needs, and gaps in the marketplace that you can identify?</p>
+                
+                <div class="scripture-box">
+                    <div class="verse">"Speak up for those who cannot speak for themselves, for the rights of all who are destitute. Speak up and judge fairly; defend the rights of the poor and needy."</div>
+                    <div class="reference">— Proverbs 31:8-9</div>
+                </div>
+
+                <div class="question">
+                    <label>1. What are the common complaints or frustrations you hear from people in your community or industry?</label>
+                    <textarea id="need1" placeholder="What problems do you observe?"></textarea>
+                </div>
+
+                <div class="question">
+                    <label>2. What products or services do you wish existed but don't?</label>
+                    <textarea id="need2" placeholder="What gaps do you see?"></textarea>
+                </div>
+
+                <div class="question">
+                    <label>3. What are the major social, economic, or spiritual needs in your city, nation, or the world?</label>
+                    <textarea id="need3" placeholder="What burdens has God placed on your heart?"></textarea>
+                </div>
+
+                <div class="question">
+                    <label>4. Where do you see a lack of integrity, excellence, or compassion in the business world?</label>
+                    <textarea id="need4" placeholder="Where is change needed?"></textarea>
+                </div>
+
+                <div class="button-container">
+                    <button class="btn-secondary" onclick="previousSection(2)">← Back</button>
+                    <button class="btn-primary" onclick="nextSection(4)">Continue →</button>
+                </div>
+            </div>
+
+            <!-- Section 4: Purpose Statement -->
+            <div id="section4" class="section">
+                <h3>Part 4: The Sweet Spot (Your Purpose Statement)</h3>
+                <p class="section-intro">Now, review your answers from the first three parts. Look for the overlap. How can you use your passions and skills to meet a specific need in the world?</p>
+                
+                <div class="scripture-box">
+                    <div class="verse">"Commit to the Lord whatever you do, and he will establish your plans."</div>
+                    <div class="reference">— Proverbs 16:3</div>
+                </div>
+
+                <div class="question">
+                    <label>Based on your reflections, what passion stands out most to you?</label>
+                    <textarea id="finalPassion" placeholder="Your primary passion..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label>What skill or gift do you feel called to use?</label>
+                    <textarea id="finalSkill" placeholder="Your key skill..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label>What specific need or problem do you want to address?</label>
+                    <textarea id="finalNeed" placeholder="The need you'll meet..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label>How will you uniquely solve this problem?</label>
+                    <textarea id="finalSolution" placeholder="Your unique approach..."></textarea>
+                </div>
+
+                <div class="button-container">
+                    <button class="btn-secondary" onclick="previousSection(3)">← Back</button>
+                    <button class="btn-primary" onclick="generatePurpose()">Generate My Purpose Statement ✨</button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="section">
+                <div class="result-section">
+                    <h3>🎯 Your God-Given Purpose</h3>
+                    
+                    <div class="scripture-box">
+                        <div class="verse">"And we know that in all things God works for the good of those who love him, who have been called according to his purpose."</div>
+                        <div class="reference">— Romans 8:28</div>
+                    </div>
+
+                    <div class="purpose-statement" id="purposeStatement"></div>
+
+                    <div class="summary-box">
+                        <h4>💎 Your Passions</h4>
+                        <ul id="passionsSummary"></ul>
+                    </div>
+
+                    <div class="summary-box">
+                        <h4>🎁 Your Skills</h4>
+                        <ul id="skillsSummary"></ul>
+                    </div>
+
+                    <div class="summary-box">
+                        <h4>🌍 The Needs You'll Address</h4>
+                        <ul id="needsSummary"></ul>
+                    </div>
+
+                    <div class="prayer-section">
+                        <h3>🙏 Closing Prayer of Commitment</h3>
+                        <div class="prayer-text">
+                            <p><strong>Gracious Father,</strong></p>
+                            <p>Thank You for revealing my purpose to me today. I am in awe that You, the Creator of the universe, have a specific plan for my life. I receive this calling with humility and gratitude.</p>
+                            <p>Lord, I commit this purpose to You. Give me the wisdom to know the next steps, the courage to walk in obedience, and the faith to trust You when the path is unclear. Help me to use my passions and gifts to serve others and bring glory to Your name.</p>
+                            <p>May my life be a living testimony of Your goodness. May my work be a blessing to those around me. And may everything I do point others to You.</p>
+                            <p>I surrender my plans to Your will. Lead me, guide me, and use me for Your Kingdom purposes.</p>
+                            <p><strong>In Jesus' mighty name, Amen.</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="scripture-box">
+                        <div class="verse">"Therefore, my dear brothers and sisters, stand firm. Let nothing move you. Always give yourselves fully to the work of the Lord, because you know that your labor in the Lord is not in vain."</div>
+                        <div class="reference">— 1 Corinthians 15:58</div>
+                    </div>
+
+                    <div class="download-buttons">
+                        <button class="btn-download" onclick="downloadPDF()">📄 Download as PDF</button>
+                        <button class="btn-download" onclick="downloadText()">📝 Download as Text</button>
+                        <button class="btn-download" onclick="restartJourney()">🔄 Start Over</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 0;
+        const totalSections = 4;
+
+        function startJourney() {
+            document.getElementById('welcome').classList.add('hidden');
+            document.getElementById('progressBar').classList.remove('hidden');
+            nextSection(1);
+        }
+
+        function nextSection(sectionNum) {
+            // Hide current section
+            if (currentSection > 0) {
+                document.getElementById('section' + currentSection).classList.remove('active');
+            }
+            
+            // Show next section
+            currentSection = sectionNum;
+            document.getElementById('section' + sectionNum).classList.add('active');
+            
+            // Update progress bar
+            const progress = (sectionNum / totalSections) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function previousSection(sectionNum) {
+            document.getElementById('section' + currentSection).classList.remove('active');
+            currentSection = sectionNum;
+            document.getElementById('section' + sectionNum).classList.add('active');
+            
+            const progress = (sectionNum / totalSections) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function generatePurpose() {
+            const passion = document.getElementById('finalPassion').value.trim();
+            const skill = document.getElementById('finalSkill').value.trim();
+            const need = document.getElementById('finalNeed').value.trim();
+            const solution = document.getElementById('finalSolution').value.trim();
+
+            if (!passion || !skill || !need || !solution) {
+                alert('Please fill in all fields to generate your purpose statement.');
+                return;
+            }
+
+            // Generate purpose statement
+            const purposeStatement = `My God-given purpose is to use my passion for <strong>${passion}</strong> and my skills in <strong>${skill}</strong> to solve the problem of <strong>${need}</strong> by <strong>${solution}</strong>.`;
+            
+            document.getElementById('purposeStatement').innerHTML = purposeStatement;
+
+            // Generate summaries
+            generateSummary('passions', ['passion1', 'passion2', 'passion3', 'passion4']);
+            generateSummary('skills', ['skill1', 'skill2', 'skill3', 'skill4']);
+            generateSummary('needs', ['need1', 'need2', 'need3', 'need4']);
+
+            // Show results
+            document.getElementById('section4').classList.remove('active');
+            document.getElementById('results').classList.add('active');
+            document.getElementById('progressFill').style.width = '100%';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function generateSummary(type, fieldIds) {
+            const summaryList = document.getElementById(type + 'Summary');
+            summaryList.innerHTML = '';
+            
+            fieldIds.forEach(id => {
+                const value = document.getElementById(id).value.trim();
+                if (value) {
+                    const li = document.createElement('li');
+                    li.textContent = value;
+                    summaryList.appendChild(li);
+                }
+            });
+        }
+
+        function downloadPDF() {
+            alert('PDF download functionality would require a backend service. For now, please use the "Download as Text" option or print this page as PDF using your browser.');
+        }
+
+        function downloadText() {
+            const passion = document.getElementById('finalPassion').value.trim();
+            const skill = document.getElementById('finalSkill').value.trim();
+            const need = document.getElementById('finalNeed').value.trim();
+            const solution = document.getElementById('finalSolution').value.trim();
+
+            let content = '='.repeat(60) + '\n';
+            content += 'MY GOD-GIVEN PURPOSE\n';
+            content += 'Kingdom Business Academy - Purpose Finder\n';
+            content += '='.repeat(60) + '\n\n';
+
+            content += 'PURPOSE STATEMENT:\n';
+            content += '-'.repeat(60) + '\n';
+            content += `My God-given purpose is to use my passion for ${passion} and my skills in ${skill} to solve the problem of ${need} by ${solution}.\n\n`;
+
+            content += '\nMY PASSIONS:\n';
+            content += '-'.repeat(60) + '\n';
+            ['passion1', 'passion2', 'passion3', 'passion4'].forEach((id, index) => {
+                const value = document.getElementById(id).value.trim();
+                if (value) content += `${index + 1}. ${value}\n`;
+            });
+
+            content += '\nMY SKILLS:\n';
+            content += '-'.repeat(60) + '\n';
+            ['skill1', 'skill2', 'skill3', 'skill4'].forEach((id, index) => {
+                const value = document.getElementById(id).value.trim();
+                if (value) content += `${index + 1}. ${value}\n`;
+            });
+
+            content += '\nTHE NEEDS I\'LL ADDRESS:\n';
+            content += '-'.repeat(60) + '\n';
+            ['need1', 'need2', 'need3', 'need4'].forEach((id, index) => {
+                const value = document.getElementById(id).value.trim();
+                if (value) content += `${index + 1}. ${value}\n`;
+            });
+
+            content += '\n' + '='.repeat(60) + '\n';
+            content += '"For I know the plans I have for you," declares the Lord,\n';
+            content += '"plans to prosper you and not to harm you,\n';
+            content += 'plans to give you hope and a future."\n';
+            content += '- Jeremiah 29:11\n';
+            content += '='.repeat(60) + '\n';
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'My_Purpose_Statement.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        function restartJourney() {
+            if (confirm('Are you sure you want to start over? Your current answers will be lost.')) {
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
